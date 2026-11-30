@@ -1,0 +1,651 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --maroon: #541344;
+  --burgundy: #6b183f;
+  --light-maroon: #8b315f;
+  --heritage: #17131a;
+  --royal: #6b183f;
+  --medium: #541344;
+  --gold: #d0a64b;
+  --gold-deep: #b38932;
+  --gold-soft: #e6c77c;
+  --rose: #b86c92;
+  --ivory: #ffffff;
+
+  --font-display: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  --font-mono-face: "IBM Plex Mono", ui-monospace, monospace;
+
+  --background: #ffffff;
+  --foreground: #17131a;
+  --card: #ffffff;
+  --card-foreground: #17131a;
+  --surface: #faf6f8;
+  --muted-foreground: #4c3142;
+  --hairline: rgba(84, 19, 68, 0.14);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #17131a;
+  --foreground: #ffffff;
+  --card: #221824;
+  --card-foreground: #ffffff;
+  --surface: #1d1420;
+  --muted-foreground: #e4dae1;
+  --hairline: rgba(208, 166, 75, 0.22);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--background);
+    color: var(--foreground);
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  @media (max-width: 767px) {
+    html,
+    body,
+    .scroll-soft {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .scroll-soft::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      width: 0 !important;
+      height: 0 !important;
+      display: none !important;
+      background: transparent !important;
+    }
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: #17131a;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-body {
+  font-family: var(--font-body);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono-face);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official WACANA Gradients (Deep Maroon #541344 · Burgundy #6B183F · Light Maroon #8B315F · Dark #17131A) */
+.maroon-gradient {
+  background-image: linear-gradient(
+    135deg,
+    #541344 0%,
+    #6b183f 48%,
+    #8b315f 78%,
+    #17131a 100%
+  );
+}
+
+.maroon-gradient-deep {
+  background-image: linear-gradient(
+    135deg,
+    #17131a 0%,
+    #541344 52%,
+    #6b183f 100%
+  );
+}
+
+.gold-gradient {
+  background-image: linear-gradient(
+    135deg,
+    #ebd08a 0%,
+    #d0a64b 48%,
+    #b38932 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 6px 18px -6px rgba(23, 19, 26, 0.55);
+}
+
+.hairline-border {
+  border-color: var(--hairline);
+}
+
+.editorial-rule {
+  height: 1px;
+  background-image: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+/* Ultra-crisp Vector 4K 3D Abstract Geometric & Ambient Backgrounds */
+.pattern-islamic {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D0A64B' stroke-opacity='0.11' stroke-width='0.9' shape-rendering='geometricPrecision'%3E%3Cpath d='M48 6 L57 39 L90 48 L57 57 L48 90 L39 57 L6 48 L39 39 Z'/%3E%3Ccircle cx='48' cy='48' r='16' stroke-opacity='0.06'/%3E%3Ccircle cx='48' cy='48' r='3.5' stroke-opacity='0.14'/%3E%3Cpath d='M0 0 L18 18 M96 0 L78 18 M0 96 L18 78 M96 96 L78 78' stroke-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.glow-maroon {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(1100px circle at 10% -2%, rgba(139, 49, 95, 0.12), transparent 52%),
+    radial-gradient(960px circle at 90% 8%, rgba(208, 166, 75, 0.1), transparent 48%),
+    radial-gradient(1200px circle at 50% 60%, rgba(84, 19, 68, 0.06), transparent 64%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='none' shape-rendering='geometricPrecision'%3E%3Cpath d='M0 140 Q140 80 260 190 T480 150' stroke='%23541344' stroke-opacity='0.055' stroke-width='1.2'/%3E%3Cpath d='M0 320 Q180 260 320 360 T480 310' stroke='%23D0A64B' stroke-opacity='0.08' stroke-width='1.1'/%3E%3Cpolygon points='360,60 420,95 420,165 360,200 300,165 300,95' stroke='%236B183F' stroke-opacity='0.055' stroke-width='1'/%3E%3Cpolygon points='110,270 165,302 165,366 110,398 55,366 55,302' stroke='%23D0A64B' stroke-opacity='0.07' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, auto, 480px 480px;
+}
+
+.dark .glow-maroon {
+  background-color: #17131a;
+  background-image:
+    radial-gradient(1280px circle at 10% -2%, rgba(107, 24, 63, 0.48), transparent 54%),
+    radial-gradient(1040px circle at 90% 6%, rgba(208, 166, 75, 0.15), transparent 46%),
+    radial-gradient(1200px circle at 50% 48%, rgba(84, 19, 68, 0.3), transparent 66%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cdefs%3E%3ClinearGradient id='g3d' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D0A64B' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%238B315F' stop-opacity='0.04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' shape-rendering='geometricPrecision'%3E%3Cpath d='M0 150 Q150 70 280 200 T520 140' stroke='url(%23g3d)' stroke-width='1.3'/%3E%3Cpath d='M0 360 Q190 290 340 400 T520 330' stroke='%23D0A64B' stroke-opacity='0.075' stroke-width='1'/%3E%3Cpolygon points='390,70 455,108 455,184 390,222 325,184 325,108' stroke='%23D0A64B' stroke-opacity='0.07' stroke-width='1'/%3E%3Cpolygon points='390,92 436,119 436,173 390,200 344,173 344,119' stroke='%238B315F' stroke-opacity='0.08' stroke-width='0.9'/%3E%3Cpolygon points='120,280 180,315 180,385 120,420 60,385 60,315' stroke='%23D0A64B' stroke-opacity='0.055' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, auto, 520px 520px;
+}
+
+/* 3D Embossed Antique Gold & Maroon Wordmark */
+.wacana-wordmark-3d {
+  background-image: linear-gradient(
+    180deg,
+    #fae9ba 0%,
+    #e5c068 38%,
+    #d0a64b 64%,
+    #9e721f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(84, 19, 68, 0.95))
+    drop-shadow(0 2px 1px rgba(23, 19, 26, 0.85))
+    drop-shadow(0 6px 14px rgba(208, 166, 75, 0.24));
+}
+
+/* 3D Glassmorphism Cards & Surfaces */
+.wacana-card-3d {
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(250, 246, 248, 0.84) 100%
+  );
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-color: rgba(84, 19, 68, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(84, 19, 68, 0.08),
+    0 14px 30px -14px rgba(84, 19, 68, 0.18),
+    0 4px 10px -4px rgba(23, 19, 26, 0.08);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+.wacana-card-3d:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(208, 166, 75, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(208, 166, 75, 0.24),
+    0 22px 42px -14px rgba(84, 19, 68, 0.28),
+    0 8px 18px -6px rgba(208, 166, 75, 0.22);
+}
+
+.dark .wacana-card-3d {
+  background-image: linear-gradient(
+    155deg,
+    rgba(44, 27, 48, 0.78) 0%,
+    rgba(23, 19, 26, 0.88) 100%
+  );
+  border-color: rgba(208, 166, 75, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(84, 19, 68, 0.48),
+    0 18px 36px -16px rgba(0, 0, 0, 0.78),
+    0 0 24px -10px rgba(107, 24, 63, 0.42);
+}
+
+.dark .wacana-card-3d:hover {
+  border-color: rgba(208, 166, 75, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(208, 166, 75, 0.28),
+    0 24px 48px -14px rgba(0, 0, 0, 0.88),
+    0 8px 26px -6px rgba(208, 166, 75, 0.28);
+}
+
+.wacana-surface-3d {
+  background-image: linear-gradient(
+    145deg,
+    rgba(107, 24, 63, 0.32) 0%,
+    rgba(23, 19, 26, 0.96) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(84, 19, 68, 0.45),
+    0 18px 40px -16px rgba(0, 0, 0, 0.72);
+}
+
+/* 3D Modern Navigation Controls */
+.wacana-nav-3d {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.wacana-nav-3d:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.wacana-nav-3d-active {
+  background-image: linear-gradient(
+    180deg,
+    rgba(107, 24, 63, 0.55) 0%,
+    rgba(84, 19, 68, 0.3) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 12px -4px rgba(208, 166, 75, 0.32);
+}
+
+/* 3D Satin Glossy Metallic & Glass Reflection System for Icons */
+.wacana-icon-glossy {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: linear-gradient(
+    145deg,
+    rgba(139, 49, 95, 0.48) 0%,
+    rgba(84, 19, 68, 0.94) 52%,
+    rgba(23, 19, 26, 0.98) 100%
+  );
+  border-color: rgba(208, 166, 75, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(23, 19, 26, 0.58),
+    0 6px 14px -5px rgba(23, 19, 26, 0.65),
+    0 2px 6px -2px rgba(208, 166, 75, 0.16);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+}
+
+.wacana-icon-glossy::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.02)
+  );
+  z-index: 0;
+}
+
+.wacana-icon-glossy::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 70%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(230, 199, 124, 0.38) 50%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.wacana-icon-glossy:hover,
+.wacana-icon-glossy:focus-visible,
+.group:hover .wacana-icon-glossy {
+  border-color: rgba(208, 166, 75, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -2px 0 rgba(23, 19, 26, 0.58),
+    0 10px 22px -6px rgba(84, 19, 68, 0.65),
+    0 4px 12px -4px rgba(208, 166, 75, 0.32);
+  transform: translate3d(0, -1.5px, 0);
+}
+
+.wacana-icon-glossy:hover::after,
+.wacana-icon-glossy:focus-visible::after,
+.group:hover .wacana-icon-glossy::after {
+  left: 140%;
+}
+
+.wacana-icon-glossy:active {
+  transform: scale(0.97);
+}
+
+.wacana-icon-glossy > * {
+  position: relative;
+  z-index: 1;
+}
+
+.wacana-icon-glossy-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image: linear-gradient(
+    145deg,
+    #f6e1a2 0%,
+    #d0a64b 52%,
+    #9f741e 100%
+  );
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.64),
+    inset 0 -2px 0 rgba(84, 19, 68, 0.32),
+    0 8px 18px -6px rgba(23, 19, 26, 0.6),
+    0 2px 8px -2px rgba(208, 166, 75, 0.35);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.wacana-icon-glossy-gold::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 70%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.wacana-icon-glossy-gold:hover,
+.group:hover .wacana-icon-glossy-gold {
+  transform: translate3d(0, -1.5px, 0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(84, 19, 68, 0.36),
+    0 12px 24px -6px rgba(208, 166, 75, 0.48);
+}
+
+.wacana-icon-glossy-gold:hover::after,
+.group:hover .wacana-icon-glossy-gold::after {
+  left: 140%;
+}
+
+.wacana-icon-glossy-gold > * {
+  position: relative;
+  z-index: 1;
+}
+
+.wacana-icon-shine {
+  filter: drop-shadow(0 1px 1px rgba(23, 19, 26, 0.32));
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+.group:hover .wacana-icon-shine,
+button:hover .wacana-icon-shine,
+a:hover .wacana-icon-shine {
+  filter: drop-shadow(0 2px 6px rgba(208, 166, 75, 0.46));
+}
+
+.wacana-theme-smooth {
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
+}
+
+/* Ultra HD 4K Crisp Vector & Optical Editorial Reader Surfaces */
+.wacana-reader-4k-paper {
+  background-color: #faf7f2;
+  background-image:
+    radial-gradient(960px circle at 12% 0%, rgba(208, 166, 75, 0.085), transparent 52%),
+    radial-gradient(880px circle at 92% 100%, rgba(84, 19, 68, 0.055), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23541344' stroke-opacity='0.025' stroke-width='0.75' shape-rendering='geometricPrecision'%3E%3Cpath d='M48 8 L56 40 L88 48 L56 56 L48 88 L40 56 L8 48 L40 40 Z'/%3E%3Ccircle cx='48' cy='48' r='18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 96px 96px;
+}
+
+.wacana-reader-4k-light {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(960px circle at 8% 0%, rgba(139, 49, 95, 0.045), transparent 50%),
+    radial-gradient(840px circle at 92% 100%, rgba(208, 166, 75, 0.06), transparent 54%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23541344' stroke-opacity='0.022' stroke-width='0.75' shape-rendering='geometricPrecision'%3E%3Cpath d='M48 8 L56 40 L88 48 L56 56 L48 88 L40 56 L8 48 L40 40 Z'/%3E%3Ccircle cx='48' cy='48' r='18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 96px 96px;
+}
+
+.wacana-reader-4k-dark {
+  background-color: #17131a;
+  background-image:
+    radial-gradient(1000px circle at 10% 0%, rgba(107, 24, 63, 0.28), transparent 54%),
+    radial-gradient(880px circle at 92% 100%, rgba(208, 166, 75, 0.09), transparent 52%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%23D0A64B' stroke-opacity='0.032' stroke-width='0.75' shape-rendering='geometricPrecision'%3E%3Cpath d='M56 10 L65 47 L102 56 L65 65 L56 102 L47 65 L10 56 L47 47 Z'/%3E%3Ccircle cx='56' cy='56' r='20'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 112px 112px;
+}
+
+.wacana-prose-hd {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* High-Definition 4K Editorial Article Typography System */
+.wacana-article-title-hd {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.wacana-article-lead-hd {
+  font-family: var(--font-body);
+  line-height: 1.74;
+  letter-spacing: 0.002em;
+  word-spacing: 0.01em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.wacana-article-prose-hd {
+  font-family: var(--font-body);
+  line-height: 1.88;
+  letter-spacing: 0.008em;
+  word-spacing: 0.016em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-variant-numeric: proportional-nums;
+}
+
+.wacana-article-prose-hd.is-large {
+  line-height: 1.92;
+  letter-spacing: 0.006em;
+  word-spacing: 0.018em;
+}
+
+.wacana-article-subheading-hd {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wacana-article-quote-hd {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  line-height: 1.58;
+  letter-spacing: -0.006em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wacana-card-excerpt-hd {
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Smooth 60fps Logo Rotation */
+@keyframes wacana-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-logo-spin {
+  animation: wacana-logo-spin 18s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes wacana-motivation-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-motivation-in {
+  animation: wacana-motivation-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 46s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-motivation-in,
+  .animate-logo-spin {
+    animation: none;
+  }
+  .wacana-icon-glossy,
+  .wacana-icon-glossy::after,
+  .wacana-icon-glossy-gold,
+  .wacana-icon-glossy-gold::after,
+  .wacana-icon-shine,
+  .wacana-card-3d,
+  .wacana-card-3d:hover,
+  .wacana-nav-3d,
+  .wacana-nav-3d:hover,
+  .wacana-theme-smooth,
+  html,
+  body {
+    transition: none !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.scroll-soft::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background-color: rgba(208, 166, 75, 0.38);
+  border-radius: 9999px;
+}
+
+.wacana-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  border: none;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: rgba(208, 166, 75, 0.14);
+}
+.wacana-progress::-webkit-progress-bar {
+  background-color: rgba(208, 166, 75, 0.14);
+  border-radius: 9999px;
+}
+.wacana-progress::-webkit-progress-value {
+  background-image: linear-gradient(90deg, #b38932, #d0a64b);
+  border-radius: 9999px;
+  transition: width 250ms ease;
+}
+.wacana-progress::-moz-progress-bar {
+  background-image: linear-gradient(90deg, #b38932, #d0a64b);
+  border-radius: 9999px;
+}

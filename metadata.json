@@ -1,0 +1,6 @@
+{
+  "name": "WACANA — Digital Headquarters PAC IPNU-IPPNU Patrol",
+  "description": "Portal publikasi resmi, ruang pemikiran, pusat pengetahuan, kalender agenda, layanan aspirasi pelajar, dan konsol redaksi terpadu PAC IPNU-IPPNU Kecamatan Patrol.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
